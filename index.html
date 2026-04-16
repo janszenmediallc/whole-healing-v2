@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Whole Healing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Homepage-only: split path panels */
+  .paths {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 48px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .path {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  .path:hover { transform: translateY(-8px); box-shadow: 0 30px 70px rgba(0,0,0,0.08); }
+  .path.foundation:hover { border-color: var(--gold-light); }
+  .path.labs:hover { border-color: var(--navy-light); }
+  .path-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .path.foundation .path-tag { color: var(--gold); }
+  .path.labs .path-tag { color: var(--navy); }
+  .path-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 52px;
+    line-height: 1.05;
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+  .path.foundation .path-title { color: var(--gold); }
+  .path.labs .path-title { color: var(--navy); }
+  .path-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0 auto 36px;
+    max-width: 420px;
+  }
+  .filler {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--filler);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .path.foundation .filler { background: #f7f1df; }
+  .path.labs .filler { background: #eef2f8; }
+  .filler img { max-height: 82%; max-width: 70%; object-fit: contain; opacity: 0.92; }
+  .path-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .path.foundation .path-cta { background: var(--gold); color: #fff; }
+  .path.foundation .path-cta:hover { background: #a27f30; }
+  .path.labs .path-cta { background: var(--navy); color: #fff; }
+  .path.labs .path-cta:hover { background: #15283f; }
+  .path-cta span { transition: transform 0.3s; display: inline-block; }
+  .path:hover .path-cta span { transform: translateX(6px); }
+
+  @media (max-width: 820px) {
+    .paths { grid-template-columns: 1fr; padding: 24px 20px 56px; gap: 18px; }
+    .path { padding: 32px 24px; }
+    .path-title { font-size: 34px; white-space: normal; }
+    .path-desc { font-size: 14px; }
+  }
+  @media (max-width: 480px) {
+    .path-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="whole-healing-logo-update.png" alt="Whole Healing" />
+    </a>
+    <button class="nav-menu-btn" type="button" aria-label="Open menu">
+      <span class="nav-menu-btn-icon"><span></span><span></span><span></span></span>
+      Menu
+    </button>
+  </nav>
+
+  <div class="menu-overlay" aria-hidden="true">
+    <div class="menu-overlay-top">
+      <img src="whole-healing-logo-update.png" alt="Whole Healing" />
+      <button class="menu-close" type="button" aria-label="Close menu"></button>
+    </div>
+    <div class="menu-content">
+      <div class="menu-section foundation">
+        <span class="menu-section-tag">Education &amp; Stewardship</span>
+        <h3>Foundation + Institute</h3>
+        <ul class="menu-list">
+          <li><a href="foundation.html">Foundation</a></li>
+          <li><a href="institute.html">Institute</a></li>
+        </ul>
+      </div>
+      <div class="menu-section labs">
+        <span class="menu-section-tag">Performance &amp; Recovery</span>
+        <h3>LABs + Wellness</h3>
+        <ul class="menu-list">
+          <li><a href="wellness.html">Wellness</a></li>
+          <li><a href="fluidfit.html">FluidFIT®</a></li>
+          <li><a href="perfor-lab.html">PerformanceLAB®</a></li>
+          <li>
+            <a href="lymph-lab.html">LymphLAB®</a>
+            <ul class="menu-sublist">
+              <li><a href="patient.html">Patient</a></li>
+              <li><a href="provider.html">Provider</a></li>
+              <li><a href="lymphology.html">Lymphology</a></li>
+              <li><a href="schedule.html">Schedule</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="menu-footer">
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <section class="paths">
+    <a class="path foundation" href="foundation-institute.html">
+      <div class="path-tag">Education &amp; Stewardship</div>
+      <h2 class="path-title">Foundation + Institute</h2>
+      <p class="path-desc">Rooted in research, outreach, and community care — where knowledge and compassion meet.</p>
+      <div class="filler"><img src="whole-healing-homepage-tree-of-life-min-400x574.png" alt="Tree of Life" /></div>
+      <span class="path-cta">Enter <span>→</span></span>
+    </a>
+    <a class="path labs" href="labs-wellness.html">
+      <div class="path-tag">Performance &amp; Recovery</div>
+      <h2 class="path-title">LABs + Wellness</h2>
+      <p class="path-desc">Precision labs, guided recovery, and whole-body therapies designed to restore and elevate.</p>
+      <div class="filler"><img src="whole-healing-homepage-tree-of-life-min-400x574.png" alt="Tree of Life" /></div>
+      <span class="path-cta">Enter <span>→</span></span>
+    </a>
+  </section>
+
+  <footer>© Whole Healing · All Paths Lead To Wholeness</footer>
+
+<script src="nav.js" defer></script>
+</body>
+</html>
